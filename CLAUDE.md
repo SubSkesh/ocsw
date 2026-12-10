@@ -76,6 +76,7 @@ Regole per l'oro:
 - Emoji, icone decorative a caso, illustrazioni generiche, foto stock.
 - Colori fuori palette (niente viola, blu, ecc.).
 - Testo grigio chiaro su fondi colorati, testo oro su bianco.
+- **Niente numerazioni decorative** (01, 02, 03, P1…, numeri grandi grigi): sembrano generate da un'IA. Per scandire elementi usare il quadratino oro 12×12. Restano solo i numeri che sono contenuto (404, "3D").
 - Animazioni decorative fini a se stesse (rimbalzi, parallax, effetti continui). Vedi "Movimento" sotto.
 
 ### Movimento (deciso il 13/10/2026)
@@ -103,24 +104,27 @@ Regole per l'oro:
 ### Home (in ordine)
 1. Header: blocco nero con "OCSW." a sinistra, nav a destra (Servizi, Metodo, Progetti, Laboratorio, Contatti).
 2. Hero divisa: a sinistra blocco nero con "OC / SW." gigante (800) ed etichetta "OSCAR COSTANZELLI SOFTWARE" in oro; a destra H1 "Innovazione digitale per le imprese." + paragrafo + due pulsanti.
-3. Servizi: tre colonne alternate bianco/nero/bianco con numeri grandi 01–02–03.
-4. Metodo: titolo a sinistra, griglia 2×2 a destra (P1 Analisi, P2 Progetto, P3 Sviluppo, P4 Supporto).
+3. Servizi: tre colonne alternate bianco/nero/bianco, ognuna con quadratino oro, titolo, testo e link.
+4. Metodo: titolo a sinistra, griglia 2×2 a destra (Analisi, Progetto, Sviluppo, Supporto), ognuna con quadratino oro.
 5. Progetti (blocco nero): card Carandina + card bianca "Il prossimo potrebbe essere il tuo." verso i contatti.
 6. Laboratorio: tre card con etichette DEMO / PERSONALE (mostrare solo quelle pubblicate, vedi regole).
 7. Contatti: metà bianca con titolo "Costruiamo qualcosa di solido." + pulsante; metà nera con i dati.
 8. Footer.
 
 ### Pagina servizio
-Breadcrumb · hero divisa con numero gigante e titolo · "Cosa realizzo" (griglia 4) · FAQ · navigazione servizio precedente/successivo.
+Breadcrumb · hero divisa: a sinistra (nero) l'elenco dei tre servizi con quello corrente evidenziato, a destra titolo · "Cosa realizzo" (griglia 4) · FAQ · navigazione servizio precedente/successivo.
 
 ### Caso studio Carandina
-Hero nera con nome e righe meta (settore, ambito, piattaforma, link) · **confronto prima/dopo** con cursore (le due homepage sovrapposte, `clip-path`, comandato da un `<input type="range">` accessibile) · i tre interventi (01 visualizzatore 3D .glb in evidenza su nero, 02 restyling, 03 catalogo e schede PDF) · galleria · invito al contatto.
+Hero nera con nome e righe meta (settore, ambito, piattaforma, link) · **confronto prima/dopo** con cursore (le due homepage sovrapposte, `clip-path`, comandato da un `<input type="range">` accessibile) · i tre interventi (visualizzatore 3D .glb in evidenza su nero, restyling, catalogo e schede PDF) · galleria · invito al contatto.
 
 ### Pagina Laboratorio (modello)
 Tag DEMO/PERSONALE · titolo · riga ben visibile "Progetto dimostrativo: azienda, prodotti e dati sono di esempio." · "Prova la demo" · problema / approccio / cosa dimostra · funzionalità · tecnologie · invito al contatto.
 
 ### Contatti
 Metà nera con titolo e dati; metà bianca con form (tipo di progetto a pulsanti, nome, azienda, email, telefono, messaggio, consenso privacy). Sotto: "cosa succede dopo" in tre passi.
+
+### Pagina locale Ferrara (/siti-web-ferrara, /en/web-developer-ferrara)
+Pagina per le ricerche locali ("siti web Ferrara", "app Ferrara"). Il resto del sito resta nazionale: Ferrara compare nel titolo della home e nel footer, senza ripetere la città ovunque.
 
 ---
 

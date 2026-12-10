@@ -7,11 +7,12 @@ import { link, linguaDa, percorsi } from "../i18n";
 
 interface Props {
   servizio: CollectionEntry<"servizi">;
+  tutti: CollectionEntry<"servizi">[];
   precedente?: CollectionEntry<"servizi">;
   successivo?: CollectionEntry<"servizi">;
 }
 
-const { servizio, precedente, successivo } = Astro.props;
+const { servizio, tutti, precedente, successivo } = Astro.props;
 const s = servizio.data;
 const lingua = linguaDa(Astro.url);
 const t = {
@@ -43,9 +44,25 @@ const href = (e: CollectionEntry<"servizi">) => percorsi[e.data.chiave][lingua];
   </nav>
 
   <section class="hero">
-    <div class="numero-box" aria-hidden="true">
-      <span class="numero">{s.numero}</span>
-    </div>
+    <nav class="elenco-box" aria-label={t.servizi}>
+      <p class="etichetta elenco-titolo">{t.servizi}</p>
+      <ul class="elenco">
+        {
+          tutti.map((x) =>
+            x.id === servizio.id ? (
+              <li class="attuale" aria-current="page">
+                <span class="segno" aria-hidden="true" />
+                {x.data.titolo}
+              </li>
+            ) : (
+              <li>
+                <a href={href(x)}>{x.data.titolo}</a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </nav>
     <div class="titolo-box su-bianco">
       <span class="quadratino" aria-hidden="true"></span>
       <h1>{s.titolo}<span class="punto">.</span></h1>
@@ -114,7 +131,7 @@ const href = (e: CollectionEntry<"servizi">) => percorsi[e.data.chiave][lingua];
       precedente ? (
         <a class="altro su-bianco" href={href(precedente)}>
           <span class="etichetta">{t.prec}</span>
-          <span class="altro-titolo">{precedente.data.numero} {precedente.data.titolo}</span>
+          <span class="altro-titolo">{precedente.data.titolo}</span>
         </a>
       ) : (
         <span class="altro vuoto" aria-hidden="true" />
@@ -124,7 +141,7 @@ const href = (e: CollectionEntry<"servizi">) => percorsi[e.data.chiave][lingua];
       successivo ? (
         <a class="altro su-bianco destra" href={href(successivo)}>
           <span class="etichetta">{t.succ}</span>
-          <span class="altro-titolo">{successivo.data.numero} {successivo.data.titolo}</span>
+          <span class="altro-titolo">{successivo.data.titolo}</span>
         </a>
       ) : (
         <span class="altro vuoto" aria-hidden="true" />
@@ -186,20 +203,56 @@ const href = (e: CollectionEntry<"servizi">) => percorsi[e.data.chiave][lingua];
     border-bottom: var(--bordo);
   }
 
-  .numero-box {
+  .elenco-box {
     flex: 1 1 40%;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     padding: var(--pad-y) var(--pad-x);
     background: var(--nero);
+    color: var(--bianco);
   }
 
-  .numero {
-    font-size: var(--testo-display);
-    font-weight: var(--peso-extrabold);
-    line-height: var(--interlinea-display);
-    letter-spacing: var(--spaziatura-display);
-    color: var(--grigio-numeri-scuro);
+  .elenco-titolo {
+    color: var(--oro);
+  }
+
+  .elenco {
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+    border-top: var(--bordo-scuro);
+  }
+
+  .elenco li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 64px;
+    border-bottom: var(--bordo-scuro);
+    font-size: var(--testo-h3);
+    font-weight: var(--peso-bold);
+  }
+
+  .elenco a {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 64px;
+    color: var(--grigio-testo-scuro);
+    text-decoration: none;
+    transition: color var(--durata) var(--easing);
+  }
+
+  .elenco a:hover {
+    color: var(--bianco);
+  }
+
+  .segno {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--oro);
   }
 
   .titolo-box {
@@ -437,22 +490,22 @@ const href = (e: CollectionEntry<"servizi">) => percorsi[e.data.chiave][lingua];
   }
 
   @media (max-width: 900px) {
-    .numero-box,
+    .elenco-box,
     .titolo-box {
       flex-basis: 100%;
     }
 
     .titolo-box {
       border-left: 0;
-      border-top: var(--bordo);
     }
 
-    .numero-box {
+    .elenco-box {
+      order: 2;
       padding-block: 32px;
     }
 
-    .numero {
-      font-size: 6rem;
+    .titolo-box {
+      order: 1;
     }
 
     .prova-testo,

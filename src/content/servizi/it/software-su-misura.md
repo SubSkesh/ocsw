@@ -1,5 +1,4 @@
 ---
-numero: "03"
 chiave: "software-su-misura"
 ordine: 3
 titolo: "Software su misura"

@@ -80,9 +80,8 @@ const poster = { carandina: undefined, ripamonti: posterRipamonti };
             <p class="etichetta tipo">{p.tipo}</p>
             <h3>{p.nome}</h3>
             <ol class="interventi">
-              {p.punti.map((v, j) => (
+              {p.punti.map((v) => (
                 <li>
-                  <span class="n" aria-hidden="true">0{j + 1}</span>
                   {v}
                 </li>
               ))}
@@ -205,12 +204,6 @@ const poster = { carandina: undefined, ripamonti: posterRipamonti };
     padding: 0.85rem 0;
     border-bottom: var(--bordo-scuro);
     font-weight: var(--peso-medium);
-  }
-
-  .n {
-    color: var(--grigio-testo-scuro);
-    font-size: var(--testo-small);
-    font-variant-numeric: tabular-nums;
   }
 
   .link {

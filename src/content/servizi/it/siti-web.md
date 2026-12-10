@@ -1,5 +1,4 @@
 ---
-numero: "01"
 chiave: "siti-web"
 ordine: 1
 titolo: "Siti web"
