@@ -6,36 +6,36 @@ import catalogo from "../assets/progetti/carandina/catalogo.png";
 import { linguaDa, percorsi } from "../i18n";
 
 /*
- * Pagina locale: chi cerca "siti web Ferrara", "app Ferrara", "software Ferrara".
- * Il sito resta nazionale; questa pagina dice solo che in zona ci si può anche incontrare.
+ * Pagina di zona: chi cerca "siti web / app / software" a Ferrara, Bologna o Modena.
+ * Il sito resta generale: questa pagina è linkata solo dal footer e dalla sitemap.
  */
 const lingua = linguaDa(Astro.url);
 const t = {
   it: {
-    title: "Siti web, app e software a Ferrara",
+    title: "Siti web, app e software a Ferrara, Bologna e Modena",
     description:
-      "Sviluppatore freelance con sede a Bondeno (FE): siti web, applicazioni web e software su misura per imprese di Ferrara e provincia, con incontri di persona. Lavoro anche in tutta Italia.",
+      "Sviluppatore freelance con sede a Bondeno (FE): siti web, applicazioni web e software su misura per imprese di Ferrara, Bologna e Modena, con incontri di persona. Lavoro anche in tutta Italia.",
     percorso: "Percorso",
-    breadcrumb: "Ferrara",
+    breadcrumb: "Ferrara, Bologna, Modena",
     sedeEtichetta: "Dove lavoro",
     sede: [
       { luogo: "Bondeno (FE)", nota: "Sede dell'attività" },
-      { luogo: "Ferrara e provincia", nota: "Anche di persona, in azienda" },
+      { luogo: "Ferrara, Bologna, Modena", nota: "Anche di persona, in azienda" },
       { luogo: "Tutta Italia e all'estero", nota: "Da remoto, in italiano o in inglese" },
     ],
-    h1: "Siti web, app e software a Ferrara",
+    h1: "Siti web, app e software tra Ferrara, Bologna e Modena",
     intro:
-      "Sono Oscar Costanzelli, sviluppatore software con sede a Bondeno, in provincia di Ferrara. Realizzo siti web, applicazioni web e software su misura per imprese e professionisti del territorio, e da qui lavoro anche con clienti nel resto d'Italia.",
+      "Sono Oscar Costanzelli, sviluppatore software con sede a Bondeno, a metà strada tra Ferrara, Bologna e Modena. Realizzo siti web, applicazioni web e software su misura per imprese e professionisti della zona, e da qui lavoro anche con clienti nel resto d'Italia.",
     pulsante: "Parliamo del progetto",
     perche: "Un referente in zona",
     motivi: [
-      { titolo: "Ci si incontra di persona", testo: "Il primo confronto e le revisioni importanti si possono fare in azienda. Il resto passa per telefono, email e videochiamata." },
+      { titolo: "Ci si incontra di persona", testo: "Il primo confronto e le revisioni importanti si possono fare in azienda, nelle province di Ferrara, Bologna e Modena. Il resto passa per telefono, email e videochiamata." },
       { titolo: "Un solo interlocutore", testo: "Chi raccoglie le richieste è chi scrive il codice. Nessun passaggio tra commerciale, grafico e sviluppatore." },
-      { titolo: "Dopo la consegna resto qui", testo: "Modifiche, aggiornamenti e nuove funzioni: il riferimento è sempre la stessa persona, a pochi chilometri." },
+      { titolo: "Dopo la consegna resto qui", testo: "Modifiche, aggiornamenti e nuove funzioni: il riferimento è sempre la stessa persona, raggiungibile anche di persona." },
     ],
     cosa: "Cosa realizzo",
     scopri: "Scopri",
-    lavoro: "Un lavoro in provincia",
+    lavoro: "Un lavoro in zona",
     lavoroTitolo: "Carandina, Bondeno",
     lavoroTesto:
       "Un'azienda manifatturiera dal 1968 con un sito fermo da anni. Oggi i prodotti sono organizzati per famiglia, con schede tecniche PDF e modelli 3D da ruotare nel browser.",
@@ -43,33 +43,33 @@ const t = {
     lavoroAlt: "Il catalogo del nuovo sito Carandina, con menu per famiglie e schede prodotto",
     faq: "Domande frequenti",
     domande: [
-      { domanda: "Lavori solo con aziende di Ferrara?", risposta: "No. La sede è in provincia di Ferrara, ma lavoro con imprese in tutta Italia e all'estero: gran parte del lavoro si fa da remoto e il sito è disponibile anche in inglese." },
-      { domanda: "Possiamo incontrarci di persona?", risposta: "Sì, a Ferrara, in provincia e nelle zone vicine. Spesso il primo incontro in azienda è il modo più rapido per capire cosa serve davvero." },
+      { domanda: "Lavori solo in Emilia?", risposta: "No. La sede è in provincia di Ferrara, ma lavoro con imprese in tutta Italia e all'estero: gran parte del lavoro si fa da remoto e il sito è disponibile anche in inglese." },
+      { domanda: "Vieni anche a Bologna e Modena?", risposta: "Sì. Da Bondeno Ferrara, Bologna e Modena sono vicine: il primo incontro in azienda è spesso il modo più rapido per capire cosa serve davvero." },
       { domanda: "Quanto costa un sito o un'applicazione?", risposta: "Dipende da cosa deve fare. Dopo un primo confronto ricevi una proposta scritta con obiettivi, tempi e costi, così sai cosa aspettarti prima di iniziare." },
       { domanda: "Rifai anche siti esistenti?", risposta: "Sì. Un restyling parte da quello che già funziona, contenuti, indirizzi e posizionamento, per non perdere ciò che il sito ha costruito negli anni." },
     ],
   },
   en: {
-    title: "Web developer in Ferrara, Italy",
+    title: "Web developer in Ferrara, Bologna and Modena",
     description:
-      "Freelance software developer based in Bondeno, near Ferrara: websites, web applications and custom software for businesses in the Ferrara area, with in-person meetings. Also working across Italy and abroad.",
+      "Freelance software developer based in Bondeno, Italy: websites, web applications and custom software for businesses in Ferrara, Bologna and Modena, with in-person meetings. Also working across Italy and abroad.",
     percorso: "Breadcrumb",
-    breadcrumb: "Ferrara",
+    breadcrumb: "Ferrara, Bologna, Modena",
     sedeEtichetta: "Where I work",
     sede: [
       { luogo: "Bondeno (FE), Italy", nota: "Where the business is based" },
-      { luogo: "Ferrara area", nota: "In person, at your company" },
+      { luogo: "Ferrara, Bologna, Modena", nota: "In person, at your company" },
       { luogo: "Rest of Italy and abroad", nota: "Remotely, in English or Italian" },
     ],
-    h1: "Websites, apps and software in Ferrara",
+    h1: "Websites, apps and software in Ferrara, Bologna and Modena",
     intro:
-      "I'm Oscar Costanzelli, a software developer based in Bondeno, in the province of Ferrara. I build websites, web applications and custom software for local companies and professionals, and from here I also work with clients across Italy and abroad.",
+      "I'm Oscar Costanzelli, a software developer based in Bondeno, halfway between Ferrara, Bologna and Modena. I build websites, web applications and custom software for local companies and professionals, and from here I also work with clients across Italy and abroad.",
     pulsante: "Let's talk about your project",
     perche: "Someone nearby",
     motivi: [
-      { titolo: "We can meet in person", testo: "The first meeting and the key reviews can take place at your company. Everything else runs by phone, email and video call." },
+      { titolo: "We can meet in person", testo: "The first meeting and the key reviews can take place at your company, in the Ferrara, Bologna and Modena areas. Everything else runs by phone, email and video call." },
       { titolo: "One point of contact", testo: "The person who takes your requests is the person who writes the code. No hand-offs between sales, design and development." },
-      { titolo: "Still here after launch", testo: "Changes, updates and new features: you always deal with the same person, a few kilometres away." },
+      { titolo: "Still here after launch", testo: "Changes, updates and new features: you always deal with the same person, who can also come to you." },
     ],
     cosa: "What I build",
     scopri: "Learn more",
@@ -81,8 +81,8 @@ const t = {
     lavoroAlt: "The catalogue of the new Carandina website, with a menu by family and product cards",
     faq: "Frequently asked questions",
     domande: [
-      { domanda: "Do you only work with companies in Ferrara?", risposta: "No. I'm based near Ferrara, but I work with businesses across Italy and abroad: most of the work happens remotely, in English or Italian." },
-      { domanda: "Can we meet in person?", risposta: "Yes, in Ferrara, the surrounding province and nearby areas. A first meeting at your company is often the quickest way to understand what you really need." },
+      { domanda: "Do you only work in Emilia-Romagna?", risposta: "No. I'm based near Ferrara, but I work with businesses across Italy and abroad: most of the work happens remotely, in English or Italian." },
+      { domanda: "Do you also come to Bologna and Modena?", risposta: "Yes. From Bondeno, Ferrara, Bologna and Modena are all close by: a first meeting at your company is often the quickest way to understand what you really need." },
       { domanda: "How much does a website or an application cost?", risposta: "It depends on what it has to do. After a first conversation you receive a written proposal with goals, timing and costs, so you know what to expect before we start." },
       { domanda: "Do you also redesign existing websites?", risposta: "Yes. A redesign starts from what already works, content, URLs and search rankings, so the site doesn't lose what it has built over the years." },
     ],
@@ -317,7 +317,7 @@ const servizi = (await getCollection("servizi", (s) => s.id.startsWith(`${lingua
   }
 
   h1 {
-    max-width: 14ch;
+    max-width: 16ch;
     font-size: var(--testo-h1);
     font-weight: var(--peso-extrabold);
   }

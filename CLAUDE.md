@@ -123,8 +123,8 @@ Tag DEMO/PERSONALE · titolo · riga ben visibile "Progetto dimostrativo: aziend
 ### Contatti
 Metà nera con titolo e dati; metà bianca con form (tipo di progetto a pulsanti, nome, azienda, email, telefono, messaggio, consenso privacy). Sotto: "cosa succede dopo" in tre passi.
 
-### Pagina locale Ferrara (/siti-web-ferrara, /en/web-developer-ferrara)
-Pagina per le ricerche locali ("siti web Ferrara", "app Ferrara"). Il resto del sito resta nazionale: Ferrara compare nel titolo della home e nel footer, senza ripetere la città ovunque.
+### Pagina di zona (/siti-web-ferrara-bologna-modena, /en/web-developer-ferrara-bologna-modena)
+Pagina per le ricerche locali ("siti web / app / software" + Ferrara, Bologna, Modena). La home e il resto del sito restano generali e non nominano le città nel testo visibile: la zona sta solo in questa pagina (linkata dal footer e dalla sitemap), nella meta description della home e nei dati strutturati (areaServed). Mai testo nascosto ai visitatori: Google lo considera spam.
 
 ---
 
