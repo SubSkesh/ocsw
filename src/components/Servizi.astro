@@ -25,7 +25,7 @@ const t = {
   },
 }[lingua];
 const chiavi = ["siti-web", "applicazioni-web", "software-su-misura"] as const;
-const servizi = t.servizi.map((s, i) => ({ ...s, numero: `0${i + 1}`, href: percorsi[chiavi[i]][lingua] }));
+const servizi = t.servizi.map((s, i) => ({ ...s, href: percorsi[chiavi[i]][lingua] }));
 ---
 
 <section id="servizi" class="servizi" aria-labelledby="servizi-titolo">
@@ -38,7 +38,7 @@ const servizi = t.servizi.map((s, i) => ({ ...s, numero: `0${i + 1}`, href: perc
     {
       servizi.map((s, i) => (
         <li class:list={["colonna", i === 1 ? "scura" : "chiara su-bianco"]} data-rivela style={`--i: ${i}`}>
-          <span class="numero" aria-hidden="true">{s.numero}</span>
+          <span class="segno" aria-hidden="true"></span>
           <h3>{s.titolo}</h3>
           <p class="testo">{s.testo}</p>
           <a class="scopri" href={s.href}>
@@ -114,20 +114,15 @@ const servizi = t.servizi.map((s, i) => ({ ...s, numero: `0${i + 1}`, href: perc
     color: var(--bianco);
   }
 
-  .numero {
-    font-size: clamp(5rem, 3rem + 6vw, 9rem);
-    font-weight: var(--peso-extrabold);
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    color: var(--grigio-numeri-chiaro);
-  }
-
-  .scura .numero {
-    color: var(--grigio-numeri-scuro);
+  .segno {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: var(--oro);
   }
 
   h3 {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     font-size: var(--testo-h3);
     font-weight: var(--peso-bold);
   }

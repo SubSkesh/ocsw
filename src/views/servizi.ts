@@ -8,6 +8,6 @@ export async function percorsiServizi(lingua: Lingua) {
   );
   return servizi.map((s, i) => ({
     params: { slug: percorsi[s.data.chiave][lingua].split("/").pop()! },
-    props: { servizio: s, precedente: servizi[i - 1], successivo: servizi[i + 1] },
+    props: { servizio: s, tutti: servizi, precedente: servizi[i - 1], successivo: servizi[i + 1] },
   }));
 }

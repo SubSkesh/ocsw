@@ -164,9 +164,9 @@ const t = {
     <h2 id="dopo-titolo">{t.dopo}<span class="punto">.</span></h2>
     <ol class="passi">
       {
-        t.passi.map((p, i) => (
+        t.passi.map((p) => (
           <li class="passo">
-            <span class="numero" aria-hidden="true">0{i + 1}</span>
+            <span class="segno" aria-hidden="true"></span>
             <h3>{p.titolo}</h3>
             <p>{p.testo}</p>
           </li>
@@ -541,16 +541,15 @@ const t = {
     padding: 2rem var(--gap) 0 0;
   }
 
-  .numero {
-    font-size: clamp(3rem, 2rem + 3vw, 5rem);
-    font-weight: var(--peso-extrabold);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--grigio-numeri-chiaro);
+  .segno {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: var(--oro);
   }
 
   .passo h3 {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     font-size: var(--testo-h3);
   }
 

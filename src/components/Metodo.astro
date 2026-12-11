@@ -24,7 +24,7 @@ const t = {
     ],
   },
 }[lingua];
-const fasi = t.fasi.map((f, i) => ({ ...f, sigla: `P${i + 1}` }));
+const fasi = t.fasi;
 ---
 
 <section id="metodo" class="metodo" aria-labelledby="metodo-titolo">
@@ -37,10 +37,7 @@ const fasi = t.fasi.map((f, i) => ({ ...f, sigla: `P${i + 1}` }));
     {
       fasi.map((f, i) => (
         <li class="fase" data-rivela style={`--i: ${i}`}>
-          <p class="sigla etichetta">
-            <span class="quadratino" aria-hidden="true" />
-            {f.sigla}
-          </p>
+          <span class="sigla quadratino" aria-hidden="true" />
           <h3>{f.titolo}</h3>
           <p class="testo">{f.testo}</p>
         </li>
@@ -102,10 +99,7 @@ const fasi = t.fasi.map((f, i) => ({ ...f, sigla: `P${i + 1}` }));
   }
 
   .sigla {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--grigio-testo-chiaro);
+    display: block;
   }
 
   .quadratino {

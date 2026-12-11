@@ -71,7 +71,7 @@ const t = {
     pulsante: "Let's talk about your project",
   },
 }[lingua];
-const passi = t.passi.map((p, i) => ({ ...p, numero: `0${i + 1}` }));
+const passi = t.passi;
 ---
 
 <BaseLayout title={t.title} description={t.description}>
@@ -127,7 +127,7 @@ const passi = t.passi.map((p, i) => ({ ...p, numero: `0${i + 1}` }));
       {
         passi.map((p, i) => (
           <li data-rivela style={`--i: ${i}`}>
-            <span class="numero" aria-hidden="true">{p.numero}</span>
+            <span class="segno" aria-hidden="true"></span>
             <h3>{p.titolo}</h3>
             <p>{p.testo}</p>
           </li>
@@ -332,13 +332,11 @@ const passi = t.passi.map((p, i) => ({ ...p, numero: `0${i + 1}` }));
     border-bottom: var(--bordo);
   }
 
-  .numero {
+  .segno {
     display: block;
-    font-size: clamp(3rem, 2rem + 3vw, 5rem);
-    font-weight: var(--peso-extrabold);
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    color: var(--grigio-numeri-chiaro);
+    width: 12px;
+    height: 12px;
+    background: var(--oro);
   }
 
   .passi h3 {

@@ -16,6 +16,7 @@ export const percorsi = {
   "siti-web": { it: "/servizi/siti-web", en: "/en/services/websites" },
   "applicazioni-web": { it: "/servizi/applicazioni-web", en: "/en/services/web-applications" },
   "software-su-misura": { it: "/servizi/software-su-misura", en: "/en/services/custom-software" },
+  zona: { it: "/siti-web-ferrara-bologna-modena", en: "/en/web-developer-ferrara-bologna-modena" },
 } as const satisfies Record<string, Record<Lingua, string>>;
 
 export type Pagina = keyof typeof percorsi;

@@ -70,7 +70,7 @@ const t = {
         {
           t.passi.map((p, i) => (
             <li style={`--n: ${i}`}>
-              <span class="n" aria-hidden="true">0{i + 1}</span>
+              <span class="n" aria-hidden="true"></span>
               <span>{p}</span>
             </li>
           ))
@@ -248,7 +248,7 @@ const t = {
   .passi li {
     position: relative;
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 1rem;
     padding: 0.9rem 0;
     border-bottom: var(--bordo-scuro);
@@ -257,10 +257,10 @@ const t = {
 
   .passi .n {
     flex: none;
-    min-width: 1.6rem;
-    font-size: var(--testo-small);
-    color: var(--oro);
-    font-variant-numeric: tabular-nums;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.6em;
+    background: var(--oro);
   }
 
   .nota {

@@ -1,5 +1,4 @@
 ---
-numero: "02"
 chiave: "applicazioni-web"
 ordine: 2
 titolo: "Web applications"

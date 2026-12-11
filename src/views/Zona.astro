@@ -1,0 +1,591 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalogo from "../assets/progetti/carandina/catalogo.png";
+import { linguaDa, percorsi } from "../i18n";
+
+/*
+ * Pagina di zona: chi cerca "siti web / app / software" a Ferrara, Bologna o Modena.
+ * Il sito resta generale: questa pagina è linkata solo dal footer e dalla sitemap.
+ */
+const lingua = linguaDa(Astro.url);
+const t = {
+  it: {
+    title: "Siti web, app e software a Ferrara, Bologna e Modena",
+    description:
+      "Sviluppatore freelance con sede a Bondeno (FE): siti web, applicazioni web e software su misura per imprese di Ferrara, Bologna e Modena, con incontri di persona. Lavoro anche in tutta Italia.",
+    percorso: "Percorso",
+    breadcrumb: "Ferrara, Bologna, Modena",
+    sedeEtichetta: "Dove lavoro",
+    sede: [
+      { luogo: "Bondeno (FE)", nota: "Sede dell'attività" },
+      { luogo: "Ferrara, Bologna, Modena", nota: "Anche di persona, in azienda" },
+      { luogo: "Tutta Italia e all'estero", nota: "Da remoto, in italiano o in inglese" },
+    ],
+    h1: "Siti web, app e software tra Ferrara, Bologna e Modena",
+    intro:
+      "Sono Oscar Costanzelli, sviluppatore software con sede a Bondeno, a metà strada tra Ferrara, Bologna e Modena. Realizzo siti web, applicazioni web e software su misura per imprese e professionisti della zona, e da qui lavoro anche con clienti nel resto d'Italia.",
+    pulsante: "Parliamo del progetto",
+    perche: "Un referente in zona",
+    motivi: [
+      { titolo: "Ci si incontra di persona", testo: "Il primo confronto e le revisioni importanti si possono fare in azienda, nelle province di Ferrara, Bologna e Modena. Il resto passa per telefono, email e videochiamata." },
+      { titolo: "Un solo interlocutore", testo: "Chi raccoglie le richieste è chi scrive il codice. Nessun passaggio tra commerciale, grafico e sviluppatore." },
+      { titolo: "Dopo la consegna resto qui", testo: "Modifiche, aggiornamenti e nuove funzioni: il riferimento è sempre la stessa persona, raggiungibile anche di persona." },
+    ],
+    cosa: "Cosa realizzo",
+    scopri: "Scopri",
+    lavoro: "Un lavoro in zona",
+    lavoroTitolo: "Carandina, Bondeno",
+    lavoroTesto:
+      "Un'azienda manifatturiera dal 1968 con un sito fermo da anni. Oggi i prodotti sono organizzati per famiglia, con schede tecniche PDF e modelli 3D da ruotare nel browser.",
+    lavoroLink: "Leggi il caso studio",
+    lavoroAlt: "Il catalogo del nuovo sito Carandina, con menu per famiglie e schede prodotto",
+    faq: "Domande frequenti",
+    domande: [
+      { domanda: "Lavori solo in Emilia?", risposta: "No. La sede è in provincia di Ferrara, ma lavoro con imprese in tutta Italia e all'estero: gran parte del lavoro si fa da remoto e il sito è disponibile anche in inglese." },
+      { domanda: "Vieni anche a Bologna e Modena?", risposta: "Sì. Da Bondeno Ferrara, Bologna e Modena sono vicine: il primo incontro in azienda è spesso il modo più rapido per capire cosa serve davvero." },
+      { domanda: "Quanto costa un sito o un'applicazione?", risposta: "Dipende da cosa deve fare. Dopo un primo confronto ricevi una proposta scritta con obiettivi, tempi e costi, così sai cosa aspettarti prima di iniziare." },
+      { domanda: "Rifai anche siti esistenti?", risposta: "Sì. Un restyling parte da quello che già funziona, contenuti, indirizzi e posizionamento, per non perdere ciò che il sito ha costruito negli anni." },
+    ],
+  },
+  en: {
+    title: "Web developer in Ferrara, Bologna and Modena",
+    description:
+      "Freelance software developer based in Bondeno, Italy: websites, web applications and custom software for businesses in Ferrara, Bologna and Modena, with in-person meetings. Also working across Italy and abroad.",
+    percorso: "Breadcrumb",
+    breadcrumb: "Ferrara, Bologna, Modena",
+    sedeEtichetta: "Where I work",
+    sede: [
+      { luogo: "Bondeno (FE), Italy", nota: "Where the business is based" },
+      { luogo: "Ferrara, Bologna, Modena", nota: "In person, at your company" },
+      { luogo: "Rest of Italy and abroad", nota: "Remotely, in English or Italian" },
+    ],
+    h1: "Websites, apps and software in Ferrara, Bologna and Modena",
+    intro:
+      "I'm Oscar Costanzelli, a software developer based in Bondeno, halfway between Ferrara, Bologna and Modena. I build websites, web applications and custom software for local companies and professionals, and from here I also work with clients across Italy and abroad.",
+    pulsante: "Let's talk about your project",
+    perche: "Someone nearby",
+    motivi: [
+      { titolo: "We can meet in person", testo: "The first meeting and the key reviews can take place at your company, in the Ferrara, Bologna and Modena areas. Everything else runs by phone, email and video call." },
+      { titolo: "One point of contact", testo: "The person who takes your requests is the person who writes the code. No hand-offs between sales, design and development." },
+      { titolo: "Still here after launch", testo: "Changes, updates and new features: you always deal with the same person, who can also come to you." },
+    ],
+    cosa: "What I build",
+    scopri: "Learn more",
+    lavoro: "A project nearby",
+    lavoroTitolo: "Carandina, Bondeno",
+    lavoroTesto:
+      "A manufacturer since 1968 with a website unchanged for years. Today the products are organised by family, with PDF data sheets and 3D models you can rotate in the browser.",
+    lavoroLink: "Read the case study",
+    lavoroAlt: "The catalogue of the new Carandina website, with a menu by family and product cards",
+    faq: "Frequently asked questions",
+    domande: [
+      { domanda: "Do you only work in Emilia-Romagna?", risposta: "No. I'm based near Ferrara, but I work with businesses across Italy and abroad: most of the work happens remotely, in English or Italian." },
+      { domanda: "Do you also come to Bologna and Modena?", risposta: "Yes. From Bondeno, Ferrara, Bologna and Modena are all close by: a first meeting at your company is often the quickest way to understand what you really need." },
+      { domanda: "How much does a website or an application cost?", risposta: "It depends on what it has to do. After a first conversation you receive a written proposal with goals, timing and costs, so you know what to expect before we start." },
+      { domanda: "Do you also redesign existing websites?", risposta: "Yes. A redesign starts from what already works, content, URLs and search rankings, so the site doesn't lose what it has built over the years." },
+    ],
+  },
+}[lingua];
+
+const servizi = (await getCollection("servizi", (s) => s.id.startsWith(`${lingua}/`))).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <nav class="breadcrumb" aria-label={t.percorso}>
+    <ol>
+      <li><a href={percorsi.home[lingua]}>Home</a></li>
+      <li aria-current="page">{t.breadcrumb}</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <div class="sede-box">
+      <p class="etichetta sede-titolo">{t.sedeEtichetta}</p>
+      <ul class="sede">
+        {
+          t.sede.map((x) => (
+            <li>
+              <span class="luogo">{x.luogo}</span>
+              <span class="nota">{x.nota}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="titolo-box su-bianco">
+      <span class="quadratino" aria-hidden="true"></span>
+      <h1>{t.h1}<span class="punto">.</span></h1>
+      <p class="intro">{t.intro}</p>
+      <a class="pulsante pulsante-primario" href={percorsi.contatti[lingua]}>{t.pulsante}</a>
+    </div>
+  </section>
+
+  <section class="motivi su-bianco" aria-labelledby="motivi-titolo">
+    <h2 id="motivi-titolo" data-rivela>{t.perche}<span class="punto">.</span></h2>
+    <ul class="griglia">
+      {
+        t.motivi.map((m, i) => (
+          <li data-rivela style={`--i: ${i}`}>
+            <span class="quadratino piccolo" aria-hidden="true" />
+            <h3>{m.titolo}</h3>
+            <p>{m.testo}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="servizi" aria-labelledby="servizi-titolo">
+    <h2 id="servizi-titolo" data-rivela>{t.cosa}<span class="punto">.</span></h2>
+    <ul class="elenco">
+      {
+        servizi.map((s, i) => (
+          <li data-rivela style={`--i: ${i}`}>
+            <a href={percorsi[s.data.chiave][lingua]}>
+              <span class="servizio-titolo">{s.data.titolo}</span>
+              <span class="servizio-testo">{s.data.sommario}</span>
+              <span class="scopri">
+                {t.scopri}
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="prova su-bianco" aria-labelledby="prova-titolo">
+    <div class="prova-testo-box" data-rivela>
+      <p class="etichetta prova-tipo">{t.lavoro}</p>
+      <h2 id="prova-titolo">{t.lavoroTitolo}</h2>
+      <p class="prova-testo">{t.lavoroTesto}</p>
+      <a class="pulsante pulsante-secondario" href={percorsi.carandina[lingua]}>{t.lavoroLink}</a>
+    </div>
+    <div class="prova-img" data-rivela style="--i: 1">
+      <Image src={catalogo} alt={t.lavoroAlt} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 55vw" />
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-titolo">
+    <h2 id="faq-titolo" data-rivela>{t.faq}<span class="punto">.</span></h2>
+    <div class="domande">
+      {
+        t.domande.map((f) => (
+          <details>
+            <summary>
+              <span>{f.domanda}</span>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2 8h12M8 2v12" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </summary>
+            <p>{f.risposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: t.domande.map((d) => ({
+        "@type": "Question",
+        name: d.domanda,
+        acceptedAnswer: { "@type": "Answer", text: d.risposta },
+      })),
+    })}
+  />
+</BaseLayout>
+
+<style>
+  .punto {
+    color: var(--oro);
+  }
+
+  .breadcrumb {
+    padding: 0 var(--pad-x);
+    background: var(--nero);
+    border-bottom: var(--bordo-scuro);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+    font-size: var(--testo-small);
+    color: var(--grigio-testo-scuro);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .breadcrumb li + li::before {
+    content: "/";
+    margin: 0 0.75rem;
+    color: var(--linea-scura);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--bianco);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+    text-underline-offset: 4px;
+  }
+
+  /* Hero divisa */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--bordo);
+  }
+
+  .sede-box {
+    flex: 1 1 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--pad-y) var(--pad-x);
+    background: var(--nero);
+    color: var(--bianco);
+  }
+
+  .sede-titolo {
+    color: var(--oro);
+  }
+
+  .sede {
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+    border-top: var(--bordo-scuro);
+  }
+
+  .sede li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.1rem 0;
+    border-bottom: var(--bordo-scuro);
+  }
+
+  .luogo {
+    font-size: var(--testo-h3);
+    font-weight: var(--peso-bold);
+  }
+
+  .nota {
+    font-size: var(--testo-small);
+    color: var(--grigio-testo-scuro);
+  }
+
+  .titolo-box {
+    flex: 1 1 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--pad-y) var(--pad-x);
+    background: var(--bianco);
+    border-left: var(--bordo);
+  }
+
+  .quadratino {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin-bottom: 2rem;
+    background: var(--oro);
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: var(--testo-h1);
+    font-weight: var(--peso-extrabold);
+  }
+
+  .intro {
+    max-width: 40ch;
+    margin-top: 1.5rem;
+    font-size: var(--testo-lead);
+    font-weight: var(--peso-light);
+    color: var(--grigio-testo-chiaro);
+  }
+
+  .titolo-box .pulsante {
+    align-self: flex-start;
+    margin-top: 2.5rem;
+  }
+
+  h2 {
+    font-size: var(--testo-h2);
+    font-weight: var(--peso-extrabold);
+  }
+
+  /* Un referente in zona */
+  .motivi {
+    padding: var(--pad-y) var(--pad-x);
+    border-bottom: var(--bordo);
+  }
+
+  .griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+    border-top: var(--bordo);
+    border-left: var(--bordo);
+  }
+
+  .griglia li {
+    padding: 2rem var(--gap) 2.5rem;
+    border-right: var(--bordo);
+    border-bottom: var(--bordo);
+  }
+
+  .quadratino.piccolo {
+    margin-bottom: 1.5rem;
+  }
+
+  .griglia h3 {
+    font-size: var(--testo-h3);
+    font-weight: var(--peso-bold);
+  }
+
+  .griglia p {
+    margin-top: 0.75rem;
+    color: var(--grigio-testo-chiaro);
+  }
+
+  /* Servizi */
+  .servizi {
+    padding: var(--pad-y) var(--pad-x);
+    background: var(--nero);
+    color: var(--bianco);
+  }
+
+  .servizi .elenco {
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+    border-top: var(--bordo-scuro);
+  }
+
+  .servizi li {
+    border-bottom: var(--bordo-scuro);
+  }
+
+  .servizi a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
+    align-items: center;
+    gap: 0.75rem var(--gap);
+    padding: 1.75rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .servizio-titolo {
+    font-size: var(--testo-h3);
+    font-weight: var(--peso-bold);
+  }
+
+  .servizio-testo {
+    color: var(--grigio-testo-scuro);
+  }
+
+  .scopri {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--testo-small);
+    font-weight: var(--peso-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .scopri svg {
+    color: var(--oro);
+    transition: transform var(--durata) var(--easing);
+  }
+
+  .servizi a:hover .servizio-titolo {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+    text-underline-offset: 6px;
+  }
+
+  .servizi a:hover .scopri svg {
+    transform: translateX(4px);
+  }
+
+  /* Lavoro in provincia */
+  .prova {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--bordo);
+  }
+
+  .prova-testo-box {
+    flex: 1 1 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  .prova-img {
+    flex: 1 1 55%;
+    min-width: 0;
+    padding: var(--pad-y) var(--pad-x);
+    border-left: var(--bordo);
+  }
+
+  .prova-img :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--bordo);
+  }
+
+  .prova-tipo {
+    color: var(--grigio-testo-chiaro);
+  }
+
+  .prova h2 {
+    margin-top: 1rem;
+  }
+
+  .prova-testo {
+    max-width: 40ch;
+    margin-top: 1rem;
+    font-size: var(--testo-lead);
+    font-weight: var(--peso-light);
+    color: var(--grigio-testo-chiaro);
+  }
+
+  .prova .pulsante {
+    margin-top: 2rem;
+  }
+
+  /* FAQ */
+  .faq {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem var(--gap);
+    padding: var(--pad-y) var(--pad-x);
+    background: var(--nero);
+    color: var(--bianco);
+    border-bottom: var(--bordo-scuro);
+  }
+
+  .faq h2 {
+    flex: 1 1 280px;
+    max-width: 10ch;
+  }
+
+  .domande {
+    flex: 2 1 480px;
+    border-top: var(--bordo-scuro);
+  }
+
+  details {
+    border-bottom: var(--bordo-scuro);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+    padding: 1rem 0;
+    font-size: 1.0625rem;
+    font-weight: var(--peso-semibold);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    flex: none;
+    color: var(--oro);
+    transition: transform var(--durata) var(--easing);
+  }
+
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  summary:hover span {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+    text-underline-offset: 5px;
+  }
+
+  details p {
+    max-width: 60ch;
+    padding-bottom: 1.5rem;
+    color: var(--grigio-testo-scuro);
+  }
+
+  @media (max-width: 900px) {
+    .sede-box,
+    .titolo-box {
+      flex-basis: 100%;
+    }
+
+    .titolo-box {
+      order: 1;
+      border-left: 0;
+    }
+
+    .sede-box {
+      order: 2;
+      padding-block: 32px;
+    }
+
+    .servizi a {
+      grid-template-columns: 1fr;
+    }
+
+    .prova-testo-box,
+    .prova-img {
+      flex-basis: 100%;
+    }
+
+    .prova-img {
+      border-left: 0;
+      border-top: var(--bordo);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .titolo-box .pulsante,
+    .prova .pulsante {
+      align-self: stretch;
+    }
+  }
+</style>

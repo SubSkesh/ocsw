@@ -168,7 +168,7 @@ const immagini = [
   { imgPrima: catalogoPrima, imgDopo: catalogoDopo },
   { imgPrima: prodottoPrima, imgDopo: prodottoDopo },
 ];
-const capitoli = t.capitoli.map((c, i) => ({ ...c, ...immagini[i], numero: `0${i + 1}` }));
+const capitoli = t.capitoli.map((c, i) => ({ ...c, ...immagini[i] }));
 ---
 
 <BaseLayout title={t.title} description={t.description}>
@@ -212,8 +212,8 @@ const capitoli = t.capitoli.map((c, i) => ({ ...c, ...immagini[i], numero: `0${i
       capitoli.map((c, i) => (
         <article class="capitolo" aria-labelledby={`cap-${i}`}>
           <header class="capo" data-rivela>
-            <span class="numero" aria-hidden="true">{c.numero}</span>
             <div>
+              <span class="segno" aria-hidden="true"></span>
               <h3 id={`cap-${i}`}>{c.titolo}</h3>
               <p class="obiettivo">
                 <span class="etichetta">{t.obiettivo}</span> {c.obiettivo}
@@ -415,10 +415,15 @@ const capitoli = t.capitoli.map((c, i) => ({ ...c, ...immagini[i], numero: `0${i
 
   .capo {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: 0 clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
     margin-bottom: 2rem;
+  }
+
+  .capo .segno {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin-bottom: 1.25rem;
+    background: var(--oro);
   }
 
   .numero {

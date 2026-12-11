@@ -92,7 +92,13 @@ const t = {
         addressRegion: "FE",
         addressCountry: "IT",
       },
-      areaServed: ["Provincia di Ferrara", "Emilia-Romagna", "Italia"],
+      areaServed: [
+      { "@type": "City", name: "Ferrara" },
+      { "@type": "City", name: "Bologna" },
+      { "@type": "City", name: "Modena" },
+      { "@type": "AdministrativeArea", name: "Emilia-Romagna" },
+      { "@type": "Country", name: "Italia" },
+    ],
       founder: {
         "@type": "Person",
         name: "Oscar Costanzelli",
